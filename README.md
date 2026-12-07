@@ -1,20 +1,17 @@
 # Minecraft Classic Offline
 
-A local copy of the browser version of Minecraft Classic, with a small Python server that lets it run without an internet connection.
+A complete offline copy of the browser version of Minecraft Classic, with a small Python server so it runs without an internet connection.
 
-The original game is a web app. On startup it makes a request to an online configuration API. If that request fails, the game stays on the loading screen. `serve.py` serves the game from your computer and answers that request locally, so the game can start offline.
+The original game is a web app. On startup it checks an online configuration API. If the check fails, the game stays on the loading screen. The included `serve.py` serves the game from your computer and answers the check locally, so the game starts offline.
 
 No game files are modified. The server only replaces the online API address at runtime.
 
-## What is in this repository
+## Download and install
 
-- `serve.py` - the local server
-- `README.md` - this file
-- `LICENSE` - MIT license for the server and documentation
-- `DISCLAIMER.md` - legal notice
-- `.gitignore` - keeps the proprietary game files out of public git history
-
-The Minecraft Classic game files are not distributed with this repository. If you already have a copy, keep it in the folder layout shown below. If you cloned this repository and the game folders are missing, you need to add your own local copy of the game files.
+1. On the GitHub page, click **Code** and then **Download ZIP**.
+2. Extract the ZIP file.
+3. Move the extracted folder anywhere you want.
+4. Keep all files and folders together. Do not rename or remove anything inside the folder.
 
 ## Requirements
 
@@ -22,9 +19,11 @@ The Minecraft Classic game files are not distributed with this repository. If yo
 - A browser with WebGL
 - A keyboard
 
-## Run it
+Python is usually already installed on macOS and Linux. On Windows, install it from python.org and enable "Add Python to PATH".
 
-1. Open a terminal in this folder.
+## Run the game
+
+1. Open a terminal in the folder.
 2. Start the server:
 
    macOS / Linux:
@@ -57,18 +56,7 @@ python3 serve.py --port 8124
 
 Then open `http://127.0.0.1:8124/`.
 
-## How it works
-
-`serve.py` does four things:
-
-1. Serves the game page at `/`.
-2. Serves the main JavaScript bundle and replaces the original online API base URL with the address you opened the page on.
-3. Answers `/game/multiplayer-enabled` with a local response so the game starts.
-4. Serves textures, sounds, fonts, and the level worker from the local folders.
-
-It listens only on `127.0.0.1`, so other devices on your network cannot reach it.
-
-## Folder layout
+## What the folder contains
 
 ```
 McClassic/
@@ -76,7 +64,6 @@ McClassic/
 ├── README.md
 ├── LICENSE
 ├── DISCLAIMER.md
-├── .gitignore
 ├── 127.0.0.1_8081/
 │   └── dl/
 │       ├── url=...classic.minecraft.net...html
@@ -92,7 +79,18 @@ McClassic/
         └── textures/background.jpg
 ```
 
-Do not rename the two game folders or their contents. `serve.py` looks for these exact paths.
+The two folders `127.0.0.1_8081` and `f6vFl0Es8foI.net` contain the original game files. `serve.py` expects them at these exact paths.
+
+## How it works
+
+`serve.py` does four things:
+
+1. Serves the game page at `/`.
+2. Serves the main JavaScript bundle and replaces the original online API base URL with the local address.
+3. Answers `/game/multiplayer-enabled` with a local response so the game starts.
+4. Serves textures, sounds, fonts, and the level worker from the local folders.
+
+It listens only on `127.0.0.1`, so other devices on your network cannot reach it.
 
 ## Offline use
 
@@ -130,36 +128,11 @@ Click inside the game once. Browsers only start audio after a user interaction.
 
 Close other tabs and apps. The game uses WebGL and needs a reasonably modern GPU.
 
-## Uploading to GitHub
+## Credits
 
-The game files belong to Mojang and Microsoft and are not covered by the MIT license. The included `.gitignore` excludes them by default. This means `git add .` will only add `serve.py`, the documentation, and `.gitignore`.
+The gathered Minecraft Classic files used in this build came from a McClassic.zip shared by AwesomeDragon97:
 
-1. Create a new repository on GitHub, or open the repository you already created.
-2. In this folder, run:
-
-   ```bash
-   git init
-   git add .
-   git commit -m "Add offline Minecraft Classic server and documentation"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/minecraft-classic-website-full-offline-build.git
-   git push -u origin main
-   ```
-
-   Replace `YOUR_USERNAME` with your GitHub username. If your repository has a different name, use the URL shown on the repository page.
-
-3. Keep the repository private or publish only the helper and docs unless you have permission to redistribute the game files.
-
-If you have permission to include the game files in a private repository, remove these lines from `.gitignore`:
-
-```
-127.0.0.1_8081/
-f6vFl0Es8foI.net/
-```
-
-Then add and commit the game files.
-
-GitHub Pages only serves static files. It cannot run `serve.py`, so it cannot host a playable version of this game. You can use Pages to show this README, but to play you need to run the server on a computer.
+https://www.mediafire.com/file/n6pkltd2kypv25d/McClassic.zip/file
 
 ## License and disclaimer
 

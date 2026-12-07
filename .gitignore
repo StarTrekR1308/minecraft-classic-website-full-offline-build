@@ -5,8 +5,3 @@ __pycache__/
 venv/
 *.log
 screenlog.*
-
-# Minecraft Classic game files (proprietary).
-# Keep these ignored for public repositories.
-127.0.0.1_8081/
-f6vFl0Es8foI.net/
