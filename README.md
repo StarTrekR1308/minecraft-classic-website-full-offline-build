@@ -11,6 +11,7 @@ No game files are modified. The server only replaces the online API address at r
 - Local-only edition, this PC only: https://github.com/StarTrekR1308/minecraft-classic-website-full-offline-build
 - LAN edition, ZIP and terminal server: https://github.com/StarTrekR1308/minecraft-classic-lan
 - Local, Network & QR edition, standalone app: https://github.com/StarTrekR1308/minecraft-classic-local-network-qr
+- LAN multiplayer edition, standalone app: https://github.com/StarTrekR1308/minecraft-classic-lan-multiplayer
 
 ## Download and install
 
