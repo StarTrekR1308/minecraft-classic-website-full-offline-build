@@ -6,6 +6,12 @@ The original game is a web app. On startup it checks an online configuration API
 
 No game files are modified. The server only replaces the online API address at runtime.
 
+## Other editions
+
+- Local-only edition, this PC only: https://github.com/StarTrekR1308/minecraft-classic-website-full-offline-build
+- LAN edition, ZIP and terminal server: https://github.com/StarTrekR1308/minecraft-classic-lan
+- Local, Network & QR edition, standalone app: https://github.com/StarTrekR1308/minecraft-classic-local-network-qr
+
 ## Download and install
 
 1. On the GitHub page, click **Code** and then **Download ZIP**.
